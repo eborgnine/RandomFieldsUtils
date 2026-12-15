@@ -6,7 +6,7 @@ Author: Martin Schlather [aut], Alexander FreudenBerg [aut], Reinhard Furrer [ct
 Maintainer: Patrick Brown <patrick.borgnine@gmail.com>
 Depends: R (>= 3.0)
 Imports: utils, methods, parallel
-Suggests: spam
+Suggests: spam, testthat (>= 3.0.0)
 Description: Fork of the archived CRAN package RandomFieldsUtils, maintained
         independently of RandomFields. Various utilities are provided that
         might be used in spatial statistics and elsewhere. It delivers a
@@ -14,6 +14,7 @@ Description: Fork of the archived CRAN package RandomFieldsUtils, maintained
         matrix before any algorithm is used.
 Copyright: MIT licence on sse2neon.H
 License: GPL (>= 3)
+Config/testthat/edition: 3
 URL: https://github.com/eborgnine/RandomFieldsUtils
 BugReports: https://github.com/eborgnine/RandomFieldsUtils/issues
 NeedsCompilation: yes

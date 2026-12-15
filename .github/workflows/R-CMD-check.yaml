@@ -41,6 +41,7 @@ jobs:
           extra-packages: |
             any::rcmdcheck
             any::spam
+            any::testthat
 
       - uses: r-lib/actions/check-r-package@v2
         with:
