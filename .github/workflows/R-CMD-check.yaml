@@ -1,5 +1,5 @@
 # Workflow derived from https://github.com/r-lib/actions/tree/v2/examples
-# Hard deps only: Suggests includes RandomFields (circular / not on CRAN).
+# Hard deps plus Suggests spam (do not pull soft deps recursively).
 on:
   push:
     branches: [master]
@@ -37,7 +37,9 @@ jobs:
         with:
           dependencies: '"hard"'
           cache: false
-          extra-packages: any::rcmdcheck
+          extra-packages: |
+            any::rcmdcheck
+            any::spam
 
       - uses: r-lib/actions/check-r-package@v2
         with:
