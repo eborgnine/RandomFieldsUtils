@@ -2,8 +2,8 @@ Package: RandomFieldsUtils
 Version: 1.2.7
 Title: Utilities for the Simulation and Analysis of Random Fields and
         Genetic Data
-Author: Martin Schlather [aut], Alexander FreudenBerg [aut], Reinhard Furrer [ctb], Martin Kroll [ctb], Brian D. Ripley [ctb], John W. Ratcliff et al. (cph), Patrick Borgnine [cre]
-Maintainer: Patrick Borgnine <patrick.borgnine@gmail.com>
+Author: Martin Schlather [aut], Alexander FreudenBerg [aut], Reinhard Furrer [ctb], Martin Kroll [ctb], Brian D. Ripley [ctb], John W. Ratcliff et al. (cph), Patrick Brown [cre]
+Maintainer: Patrick Brown <patrick.brown@utoronto.ca>
 Depends: R (>= 3.0)
 Imports: utils, methods, parallel
 Suggests: spam
