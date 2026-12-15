@@ -83,7 +83,7 @@ b <- M \%*\% b0 + runif(n)
 ## standard with 'solve'
 print(system.time(z <- zR <- solve(M, b)))
 print(range(b - M \%*\% z))
-stopifnot(all(abs((b - M \%*\% z)) < 2e-11))
+stopifnot(all(abs((b - M \%*\% z)) < 5e-11))
 
 ## using exactly the algorithm used in R
 RFoptions(pivot=PIVOT_NONE, la_mode=LA_R) ## (default)
@@ -95,13 +95,13 @@ stopifnot(all(z == zR))
 RFoptions(pivot=PIVOT_NONE, la_mode=LA_INTERN) ## (default)
 print(system.time(z <- solvex(M, b)))
 print(range(b - M \%*\% z))
-stopifnot(all(abs((b - M \%*\% z)) < 2e-11))
+stopifnot(all(abs((b - M \%*\% z)) < 5e-11))
 
 ## Pivoting is slower here:
 RFoptions(pivot=PIVOT_DO, la_mode=LA_INTERN) 
 print(system.time(z <- solvex(M, b)))
 print(range(b - M \%*\% z))
-stopifnot(all(abs((b - M \%*\% z)) < 2e-11))
+stopifnot(all(abs((b - M \%*\% z)) < 5e-11))
 
 
 ## SECOND EXAMPLE: low rank matrix

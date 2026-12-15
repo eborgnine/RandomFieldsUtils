@@ -2,6 +2,9 @@
 #define SSE2NEON_H
 
 #include <stdint.h>
+#if defined(_WIN32) || defined(_WIN64)
+#include <malloc.h>
+#endif
 #include <R.h>
 #include <Rmath.h>
 #include <Rinternals.h>
@@ -1770,7 +1773,11 @@ FORCE_INLINE __m128 _mm_div_ss(__m128 a, __m128 b)
 // https://software.intel.com/sites/landingpage/IntrinsicsGuide/#text=_mm_free
 FORCE_INLINE void _mm_free(void *addr)
 {
+#if defined(_WIN32) || defined(_WIN64)
+    _aligned_free(addr);
+#else
     FREE(addr);
+#endif
 }
 
 // Macro: Get the flush zero bits from the MXCSR control and status register.
@@ -1955,6 +1962,9 @@ FORCE_INLINE __m128i _mm_loadu_si64(const void *p)
 //         cpp-compiler-developer-guide-and-reference-allocating-and-freeing-aligned-memory-blocks
 FORCE_INLINE void *_mm_malloc(size_t size, size_t align)
 {
+#if defined(_WIN32) || defined(_WIN64)
+    return _aligned_malloc(size, align);
+#else
     void *ptr;
     if (align == 1)
         return MALLOC(size);
@@ -1963,6 +1973,7 @@ FORCE_INLINE void *_mm_malloc(size_t size, size_t align)
     if (!posix_memalign(&ptr, align, size))
         return ptr;
     return NULL;
+#endif
 }
 
 // Conditionally store 8-bit integer elements from a into memory using mask
