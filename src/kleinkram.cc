@@ -829,6 +829,8 @@ void Integer(SEXP el, char *name, int *vec, Long maxn) {
     RFERROR1("'%.50s' cannot be transformed to integer.\n",name);
   }
   Long n = length(el);
+  /* Empty integer() used to index INTEGER(el)[0] and segfault. */
+  if (n == 0) return;
   for (Long j=0, i=0; i<maxn; i++) {
     vec[i] = Integer(el, name, j);
     if (++j >= n) j=0;

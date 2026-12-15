@@ -183,9 +183,13 @@ void setoptionsRFU(int i, int j, SEXP el, char name[LEN_OPTIONNAME],
     case 6 :
       // gp->mem_is_aligned = LOGI;
       break;
-    case 7 :  Integer(el, name, gp->gpu_devices, MAX_GPU_DEVICES) ;
-      gp-> Ngpu_devices = MIN(length(el), MAX_GPU_DEVICES);
+    case 7 : {
+      Long n_gpu = length(el);
+      if (n_gpu > 0)
+	Integer(el, name, gp->gpu_devices, MAX_GPU_DEVICES);
+      gp->Ngpu_devices = MIN(n_gpu, MAX_GPU_DEVICES);
       break;
+    }
      case 8 :
        gp->maxStreams = POS0INT;
       break;
