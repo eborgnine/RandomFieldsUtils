@@ -39,9 +39,9 @@ see RandomFields, for instance
 
 #ifdef ERROR_RFU_CALLS		     
 #define RFU_ERRCALL0(TYPE, FCTN)				\
-  static TYPE FCTN##_err(){char msg[300]; SPRINTF(msg, "calling %.50s", #N); RFERROR(msg); }	
+  static TYPE FCTN##_err(){char msg[300]; SPRINTF(msg, "calling %.50s", #N); error("%s", msg); }	
 #define RFU_ERRCALL(TYPE, FCTN, ...)					\
-  static TYPE FCTN##_err(__VA_ARGS__) { char msg[300]; SPRINTF(msg, "calling %.50s", #N); RFERROR(msg);} 
+  static TYPE FCTN##_err(__VA_ARGS__) { char msg[300]; SPRINTF(msg, "calling %.50s", #N); error("%s", msg);} 
 #else
 #define RFU_ERRCALL0(TYPE, FCTN)
 #define RFU_ERRCALL(TYPE, FCTN, ...)

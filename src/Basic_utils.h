@@ -69,23 +69,24 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 #include "AutoRandomFieldsUtils.h"
 
-/* Pass preformatted messages as %s so -Wformat-security is happy. */
-#define RFERROR(M) error("%s", (M))
+/* Printf-style errors (literals / format+args). Preformatted buffers
+   must use error("%s", buf) — see RFERROR1..7. */
+#define RFERROR(...) error(__VA_ARGS__)
 
 #define RFERROR1(M,A) {errorstring_type E_AUX; \
-    SPRINTF(E_AUX, M, A); RFERROR(E_AUX);}
+    SPRINTF(E_AUX, M, A); error("%s", E_AUX);}
 #define RFERROR2(M,A,B) {errorstring_type E_AUX; \
-    SPRINTF(E_AUX, M, A,B); RFERROR(E_AUX);}
+    SPRINTF(E_AUX, M, A,B); error("%s", E_AUX);}
 #define RFERROR3(M,A,B,C) {errorstring_type E_AUX;\
-    SPRINTF(E_AUX, M, A,B,C); RFERROR(E_AUX);}
+    SPRINTF(E_AUX, M, A,B,C); error("%s", E_AUX);}
 #define RFERROR4(M,A,B,C,D) {errorstring_type E_AUX; \
-    SPRINTF(E_AUX, M, A,B,C,D); RFERROR(E_AUX);}
+    SPRINTF(E_AUX, M, A,B,C,D); error("%s", E_AUX);}
 #define RFERROR5(M,A,B,C,D,E) {errorstring_type E_AUX; \
-    SPRINTF(E_AUX, M, A,B,C,D,E); RFERROR(E_AUX);}
+    SPRINTF(E_AUX, M, A,B,C,D,E); error("%s", E_AUX);}
 #define RFERROR6(M,A,B,C,D,E,F) {errorstring_type E_AUX;\
-    SPRINTF(E_AUX, M, A,B,C,D,E,F); RFERROR(E_AUX);}
+    SPRINTF(E_AUX, M, A,B,C,D,E,F); error("%s", E_AUX);}
 #define RFERROR7(M,A,B,C,D,E,F,G) {errorstring_type E_AUX;\
-    SPRINTF(E_AUX, M, A,B,C,D,E,F,G); RFERROR(E_AUX);}
+    SPRINTF(E_AUX, M, A,B,C,D,E,F,G); error("%s", E_AUX);}
 
 
 #define MULTIMINSIZE(S) ((S) > 20)// in omp parallel in DO_PARALLEL
