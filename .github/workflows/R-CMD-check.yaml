@@ -1,4 +1,5 @@
 # Workflow derived from https://github.com/r-lib/actions/tree/v2/examples
+# Hard deps only: Suggests includes RandomFields (circular / not on CRAN).
 on:
   push:
     branches: [master]
@@ -27,8 +28,8 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          # Hard deps only: Suggests includes RandomFields (circular / not on CRAN).
-          dependencies: hard
+          dependencies: '"hard"'
+          cache: false
           extra-packages: any::rcmdcheck
 
       - uses: r-lib/actions/check-r-package@v2
