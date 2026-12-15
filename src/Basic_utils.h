@@ -69,7 +69,8 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 #include "AutoRandomFieldsUtils.h"
 
-#define RFERROR error
+/* Pass preformatted messages as %s so -Wformat-security is happy. */
+#define RFERROR(M) error("%s", (M))
 
 #define RFERROR1(M,A) {errorstring_type E_AUX; \
     SPRINTF(E_AUX, M, A); RFERROR(E_AUX);}
@@ -127,6 +128,9 @@ typedef enum usr_bool {
 #define SQRT2 M_SQRT2
 #define SQRTPI M_SQRT_PI
 #define INVPI M_1_PI
+#ifndef PI
+#define PI M_PI /* Rmath used to define PI; keep for RandomFields */
+#endif
 #define PIHALF M_PI_2 
 #define ONETHIRD 0.333333333333333333333333
 #define TWOTHIRD 0.6666666666666666666666667
@@ -185,7 +189,8 @@ typedef enum usr_bool {
 #define MEMCMP std::memcmp
 #define AALLOC std::aligned_alloc
 #define CALLOCX std::calloc
-#define SPRINTF std::sprintf // Rprint 
+/* snprintf avoids CRAN's "Compiled code should not call sprintf" note. */
+#define SPRINTF(BUF, ...) std::snprintf((BUF), sizeof(BUF), __VA_ARGS__)
 #define ROUND(X) ownround((double) X) // OK
 #define TRUNC(X) ftrunc((double) X) // OK; keine Klammern um X!
 #define QSORT std::qsort

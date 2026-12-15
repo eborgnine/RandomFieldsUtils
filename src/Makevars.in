@@ -1,21 +1,15 @@
 # Paths of installation
 NVCC=@MY_CUDA_HOME@/bin/nvcc
 
-# Target architectures
+# Target architectures (expanded: avoid GNU-make $(foreach)/$(subst))
 # CUTLASS_NVCC_ARCHS is not needed for <75 as no cutlass is involved
-cu61= 61 70 75 80 86
-cu61_flags=$(foreach i,$(cu61),--generate-code arch=compute_$(i),code=sm_$(i))
-cu61_nums=$(subst $() $(),;,$(cu61))
-
-cu75= 75 80 86
-cu75_nums=$(subst $() $(),;,$(cu75))
-cu75_flags=$(foreach i,$(cu75),--generate-code arch=compute_$(i),code=sm_$(i)) -DCUTLASS_NVCC_ARCHS='$(cu75_nums)'
-
-
+cu61_flags=--generate-code arch=compute_61,code=sm_61 --generate-code arch=compute_70,code=sm_70 --generate-code arch=compute_75,code=sm_75 --generate-code arch=compute_80,code=sm_80 --generate-code arch=compute_86,code=sm_86
+cu75_flags=--generate-code arch=compute_75,code=sm_75 --generate-code arch=compute_80,code=sm_80 --generate-code arch=compute_86,code=sm_86 -DCUTLASS_NVCC_ARCHS='75;80;86'
 
 PKG_LIBS = $(LAPACK_LIBS) $(BLAS_LIBS) $(FLIBS) $(SHLIB_OPENMP_CXXFLAGS) \
 	@MY_LIB_FLAGS@ @MY_CUDA_LIBS@ 
 PKG_CXXFLAGS = $(SHLIB_OPENMP_CXXFLAGS) @MY_PKG_FLAGS@
+PKG_FFLAGS = @MY_FFLAGS@
 
 @MY_SSE2@ 
 @MY_SSE3@ 

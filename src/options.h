@@ -149,8 +149,13 @@ struct utilsoption_type{
 
 //int own_chol_up_to(int size, int maxtime);
 //int own_chol_up_to();
+#ifdef __cplusplus
 void SetLaMode();
 void SetLaMode(la_modes, int cores);
+#else
+/* C compilers (incl. C23) reject the overloaded pair above. */
+void SetLaMode(void);
+#endif
 void solve_DELETE0(solve_storage *x);
 void resetInstalled();
 

@@ -1567,8 +1567,8 @@ int doPosDefIntern(double *M0, int size, bool posdef,
 	      
 	      if (FABS(M0[i * size + k] - sum) > svdtol) {
 		if (PL > PL_ERRORS) {
-		  PRINTF("difference %10e at (%d,%d) between the value (%10e) of the covariance matrix and the square of its root (%10e).\n", 
-			 M0[i * size +k] - sum, i, k, M0[i*size+k], sum);
+		  PRINTF("difference %10e at (%lld,%lld) between the value (%10e) of the covariance matrix and the square of its root (%10e).\n", 
+			 M0[i * size +k] - sum, (long long)i, (long long)k, M0[i*size+k], sum);
 		}
 		FERR3("required precision not attained  (%10e > %10e): probably invalid model. See also '%.50s'.", FABS(M0[i * size + k] - sum), svdtol,
 		      solve[SOLVE_SVD_TOL]);

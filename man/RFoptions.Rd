@@ -369,7 +369,7 @@
 	  If a graphic card is recognized, \code{LA_GPU} is used.
 	  In all other cases the default is primarily \code{LA_R}.
 	  Only on linux systems, the package peforms a simple speed test and
-	  takes \code{LA_INTERN} if it is faster than {LA_R}; the time,
+	  takes \code{LA_INTERN} if it is faster than \code{LA_R}; the time,
 	  hence the choice, depends also on the number of cores used.}
   	\item{LA_INTERN, \code{"intern"}}{mostly own algorithms, often
 	  based on SIMD/AVX. This option is of
@@ -384,7 +384,7 @@
 	
       Default: \code{LA_AUTO}
     }
-    \code{mem_is_aligned}{logical. Read only.
+    \item{\code{mem_is_aligned}}{logical. Read only.
       See \code{MEM_IS_ALIGNED} in \code{install.control}.
     }
 

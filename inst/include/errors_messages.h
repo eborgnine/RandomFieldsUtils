@@ -151,7 +151,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #define GNERR5(N,X,Y,Z,A,B,C) {FERR5(X,Y,Z,A,B,C); GNERR00(N)}
 #define GNERR6(N,X,Y,Z,A,B,C,D) {FERR6(X,Y,Z,A,B,C,D); GNERR00(N)}
 
-#define RFWARNING warning
+#define RFWARNING(M) warning("%s", (M))
 #define WARN0 RFWARNING
 #define WARN1(X, Y) {errorstring_type  W_MSG; \
     SPRINTF(W_MSG, X, Y); RFWARNING(W_MSG);}

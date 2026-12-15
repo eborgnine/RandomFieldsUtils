@@ -516,10 +516,24 @@ else
 fi
 
 
+## On recent macOS, R's gfortran may emit -mmacosx-version-min=18.0
+## (Darwin major minus 9), which clang rejects after the 15→26 jump.
+MY_FFLAGS=""
+case "`uname -s 2>/dev/null`" in
+  Darwin)
+    if test "x${MACOSX_DEPLOYMENT_TARGET}" = x ; then
+      MY_FFLAGS="-mmacosx-version-min=14.0"
+    else
+      MY_FFLAGS="-mmacosx-version-min=${MACOSX_DEPLOYMENT_TARGET}"
+    fi
+    ;;
+esac
+
 AC_SUBST(MY_PKG_FLAGS) 
 AC_SUBST(MY_LIB_FLAGS)
 AC_SUBST(MY_CUDA_LIBS)
 AC_SUBST(MY_CUDA_HOME)
+AC_SUBST(MY_FFLAGS)
 
 AC_SUBST(MY_SSE2)
 AC_SUBST(MY_SSE3)
