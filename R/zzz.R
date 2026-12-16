@@ -33,7 +33,9 @@
 .onAttach <- function (lib, pkg) {
   n <- as.integer(0.75 * parallel::detectCores(logical=FALSE) +
                   0.25 * parallel::detectCores(logical=TRUE))
-  if (!is.na(n)) .C("setCPUs", n) # or 1 if not fully installed
+  ## WebAssembly / some hosts return NA from detectCores; never pass NA to .C.
+  if (is.na(n) || n < 1L) n <- 1L
+  .C("setCPUs", n)
   n <- .C("recompilationNeeded", n)
   if (n[[1]] > 0) packageStartupMessage(paste("Consider the use of one of \n\tRFoptions(install.control=list(force=FALSE))\n\tRFoptions(install.control=list(repos=NULL))\n\tRFoptions(install.control=NULL)\nIf you use it, the package might run faster the next time it is loaded.\nRecompilation is at your own risk. There is currently no guarantee that it will work.\nIn case of problems:", CONTACT))
   else if (n[[1]] < 0)
