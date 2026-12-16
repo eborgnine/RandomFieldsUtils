@@ -190,8 +190,18 @@ typedef enum usr_bool {
 #define MEMCMP std::memcmp
 #define AALLOC std::aligned_alloc
 #define CALLOCX std::calloc
-/* snprintf avoids CRAN's "Compiled code should not call sprintf" note. */
-#define SPRINTF(BUF, ...) std::snprintf((BUF), sizeof(BUF), __VA_ARGS__)
+#ifndef MAXERRORSTRING
+#define MAXERRORSTRING 1000
+#endif
+/* snprintf avoids CRAN's "Compiled code should not call sprintf" note.
+   sizeof(BUF) is only correct for true arrays; char* / array parameters
+   decay to pointers (sizeof == sizeof(void*)), so fall back to MAXERRORSTRING. */
+#define SPRINTF(BUF, ...)						\
+  std::snprintf((BUF),							\
+		(sizeof(BUF) > sizeof(void *)				\
+		 ? sizeof(BUF)						\
+		 : (size_t) MAXERRORSTRING),				\
+		__VA_ARGS__)
 #define ROUND(X) ownround((double) X) // OK
 #define TRUNC(X) ftrunc((double) X) // OK; keine Klammern um X!
 #define QSORT std::qsort
@@ -209,7 +219,6 @@ typedef enum usr_bool {
 #define C_PRINTLEVEL 1
 
 
-#define MAXERRORSTRING 1000
 typedef char errorstring_type[MAXERRORSTRING];
 
 
