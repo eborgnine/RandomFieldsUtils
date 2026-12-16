@@ -16,7 +16,7 @@
 #define MALLOCX std::malloc
 #define FREEX std::free
 #define MALLOC MALLOCX
-#define FREE(X) if ((X) == NULL) {} else {FREEX(X); (X)=NULL;}
+#define FREE(X) do { if ((X) != NULL) { FREEX(X); (X)=NULL; } } while (0)
 #endif
 #define BUG_SSE2NEON error("Severe error occured in sse2neon. Please contact schlather@math.uni-mannheim.de")
 #define ZERO_SSE2NEON _mm_setzero_si128

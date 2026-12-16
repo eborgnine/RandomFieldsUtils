@@ -266,7 +266,7 @@ typedef int64_t Long;
 #define AMALLOC(ELEMENTS, SIZE) AALLOC(SIZE, (SIZE) * (ELEMENTS))
 #if ! defined MALLOC
 #define MALLOC MALLOCX
-#define FREE(X) if ((X) == NULL) {} else {FREEX(X); (X)=NULL;}
+#define FREE(X) do { if ((X) != NULL) { FREEX(X); (X)=NULL; } } while (0)
 #endif
 #define CALLOC CALLOCX
 #define XCALLOC CALLOCX
@@ -301,7 +301,7 @@ typedef int64_t Long;
 #define XCALLOC(X, Y) __extension__({assert((X)>0 && (Y)>0 && ((X) * (Y))<MAXALLOC); CALLOCX(X,Y);})
 #if ! defined MALLOC
 #define MALLOC(X) __extension__ ({assert((X)>0 && (X)<=MAXALLOC); MALLOCX(X);})
-#define FREE(X) if ((X) == NULL) {} else {if (!SHOWFREE) {} else PRINTF("free %.50s %ld Line %d %s\n", #X, (Long) X, __LINE__, __FILE__); FREEX(X); (X)=NULL;}
+#define FREE(X) do { if ((X) != NULL) { if (SHOWFREE) PRINTF("free %.50s %ld Line %d %s\n", #X, (Long) X, __LINE__, __FILE__); FREEX(X); (X)=NULL; } } while (0)
 #endif
 #define UNCONDFREE(X) { if (!SHOWFREE) {} else PRINTF("(free in %s, line %d)\n", __FILE__, __LINE__); FREEX(X); (X)=NULL;}
 #endif // SCHLATHERS_MACHINE
