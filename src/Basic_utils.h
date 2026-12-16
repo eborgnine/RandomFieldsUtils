@@ -194,14 +194,32 @@ typedef enum usr_bool {
 #define MAXERRORSTRING 1000
 #endif
 /* snprintf avoids CRAN's "Compiled code should not call sprintf" note.
-   sizeof(BUF) is only correct for true arrays; char* / array parameters
-   decay to pointers (sizeof == sizeof(void*)), so fall back to MAXERRORSTRING. */
-#define SPRINTF(BUF, ...)						\
-  std::snprintf((BUF),							\
-		(sizeof(BUF) > sizeof(void *)				\
-		 ? sizeof(BUF)						\
-		 : (size_t) MAXERRORSTRING),				\
-		__VA_ARGS__)
+   Do not use sizeof(BUF): array function parameters decay to char* and
+   trigger -Wsizeof-array-argument / false truncation warnings. */
+#ifdef __cplusplus
+#include <cstddef>
+#include <cstdarg>
+#include <cstdio>
+template<std::size_t N>
+inline int rfu_sprintf(char (&buf)[N], const char *fmt, ...) {
+  std::va_list ap;
+  va_start(ap, fmt);
+  int r = std::vsnprintf(buf, N, fmt, ap);
+  va_end(ap);
+  return r;
+}
+inline int rfu_sprintf(char *buf, const char *fmt, ...) {
+  std::va_list ap;
+  va_start(ap, fmt);
+  int r = std::vsnprintf(buf, (std::size_t) MAXERRORSTRING, fmt, ap);
+  va_end(ap);
+  return r;
+}
+#define SPRINTF(...) rfu_sprintf(__VA_ARGS__)
+#else
+#include <stdio.h>
+#define SPRINTF(BUF, ...) snprintf((BUF), (size_t) MAXERRORSTRING, __VA_ARGS__)
+#endif
 #define ROUND(X) ownround((double) X) // OK
 #define TRUNC(X) ftrunc((double) X) // OK; keine Klammern um X!
 #define QSORT std::qsort
